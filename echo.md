@@ -9,11 +9,11 @@ L-os Angeles/S-OS "SWORD"で動作します。
 ECHO Hello!
 ```
 
-コマンドの実行方法:S-OS "SWORD" (:で区切ります)
+コマンドの実行方法:S-OS "SWORD" (コマンドの先頭にスペースを入れて:で区切ります)
 ```
-ECHO:Hello!
+# ECHO:Hello!
 ```
-S-OS "SWORD"では先頭の7バイトのヘッダは不要です。
+
 ```ASM
 ;	ECHO
 
@@ -38,3 +38,4 @@ START	EQU	$3000
 	RET
 FINISH:
 ```
+S-OS "SWORD"では先頭の7バイトのヘッダは不要です。

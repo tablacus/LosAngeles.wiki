@@ -1,3 +1,5 @@
+# 画面に「hello, world」と表示する
+
 L-os Angeles/S-OS "SWORD"で動作します。
 
 L-os Angeles/S-OS "SWORD"では開始番地からファイルが読み込まれ、実行番地を実行します。  

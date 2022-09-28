@@ -56,3 +56,4 @@ MESEND:
 FINISH:
 
 ```
+S-OS "SWORD"では先頭の7バイトのヘッダは不要です。

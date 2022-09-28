@@ -1,0 +1,75 @@
+# ファイルを読み込んで表示する
+
+L-os Angeles/S-OS "SWORD"で動作します。
+
+[cat](https://github.com/tablacus/LosAngeles/wiki/cat)とほとんど同じです。  
+_FILEでREAD.ASMを指定しているだけです。
+
+```ASM
+;	READ
+
+_PRINT	EQU	$1FF4
+_RDD	EQU	$1FA6
+_FILE	EQU	$1FA3
+_PAUSE	EQU	$1FC7
+_ROPEN	EQU	$2009
+_NL	EQU	$1FEB
+
+_SIZE	EQU	$1F72
+_DTADR	EQU	$1F70
+
+START	EQU	$3000
+
+	ORG	START-7
+;	MSX BINARY HEADER
+	DB	$FE
+;	MSX BINARY START ADDRESS
+	DW	START
+;	MSX BINARY END ADDRESS
+	DW	FINISH-1
+;	MSX BINARY EXEC ADDRESS
+	DW	START
+
+	ORG	START
+	LD	A,4		;1:Bin 2:Bas 4:Asc
+	LD	DE,FILENAME
+	CALL	_FILE
+	CALL	_ROPEN
+	RET	C		;エラー
+	LD	HL,DATA
+	LD	(_DTADR),HL	;読み込むアドレスを変更する
+	CALL	_RDD		;ファイルを全部読み込む
+	RET	C		;エラー
+
+	LD	DE,DATA
+	LD	HL,(_SIZE)
+LOOP1:
+	LD	A,H		;HLに読み込んだサイズ
+	OR	L
+	JR	Z,EXIT1
+
+	LD	A,(DE)
+	CP	$20
+	JR	NC,SKIP1
+	CP	$0A
+	JR	Z,SKIP2
+	CP	$1A
+	JR	Z,EXIT1
+	CALL	_PAUSE		;スペースで待ち、SHIFT+BREAKかESCで終了
+	DW	EXIT1		;SHIFT+BREAKかESCが押されるとこのアドレスにジャンプする
+	LD	A,(DE)
+SKIP1:
+	CALL	_PRINT
+SKIP2:
+	INC	DE
+	DEC	HL
+	JR	LOOP1
+EXIT1:
+	CALL	_NL
+	RET
+FILENAME:
+	DB	"READ.ASM",0
+DATA:
+FINISH:
+```
+S-OS "SWORD"では先頭の7バイトのヘッダは不要です。
